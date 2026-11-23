@@ -109,9 +109,27 @@ The list is long: type a few letters to find a font. To go back, pick the first 
 
 **Settings**, then **Terminal** has the terminal's font and size too, beside a preview. The phone always uses Nushi's own fonts.
 
+## Change a keyboard shortcut
+
+You can give any action its own key, or none. The menu bar, the command palette and the tooltips then show your key.
+
+1. Open **Settings**, then **Keyboard shortcuts**. To find an action, type in **Search actions and keys**: part of its name, its group, or a key as shown or in words (`cmd k`, `ctrl tab`). Esc empties the search.
+2. Click the action's key, at the right of its row (or anywhere on the row). It reads **Press keys…**.
+3. Press the new keys. Hold ⌘, ⌃ or ⌥ with them (Ctrl or Alt on Linux), or press a function key. Esc leaves the key as it was.
+
+If another action has that key, the row says which: click **Take it** to move it here, or **Cancel**. A key macOS, your desktop or a text box needs is refused, with the reason under the action's name.
+
+A key you chose is tinted in the accent colour, with an arrow beside it that puts the action's own key back. Point at a row (or Tab to it) for the **×**, which leaves its action with no key: its key then reads **None**. **Reset all to defaults** puts every key back.
+
+Some actions have a second key, shown in their row as **Also** and the key: ⇧⌘] and ⇧⌘[ for the next and previous tab, and ⇧⌘P for the command palette. You can't change them. Each works only while its action keeps its own key: give the action another key or none, or give the second key to another action, and it stops working and goes from the row. It comes back once that's undone.
+
+The keys at the bottom, under **Fixed**, can't be changed.
+
 ## Send a message
 
 Type in the box at the bottom and press **⏎** to send. **⇧⏎** starts a new line.
+
+Rather press Enter for new lines? Turn on **Enter starts a new line** in **Settings › General**. Then **⏎** starts a new line and **⌘⏎** (or the Send button) sends. This goes for every box where Enter sends: a reply, a review comment and a subagent's box too. The phone always sends with Return.
 
 You don't have to click the box first. Start typing anywhere in the chat and the letters go into the box. (A menu, a dialog or another text field keeps what you type.)
 
@@ -119,12 +137,28 @@ You don't have to click the box first. Start typing anywhere in the chat and the
 - **Mention a file**: type `@` and pick one.
 - **Slash commands**: type `/` to see the agent's commands.
 
+## Run a command
+
+Start a message with **!** to run it as a command instead of sending it, as in Claude Code. Its output goes to the agent with your next message, so you can ask about it.
+
+1. Type `!` and the command, for example `!git status`. The box is in command mode: a darker fill, a coloured ring all round, a terminal mark where the `!` is, and **Run** in place of Send.
+2. Press **⏎** (or click **Run**). The command runs in the chat's folder, in a terminal of its own, and a card with its output appears over the box.
+3. Write your message and send it. The card's command and output go with it. Click **✕** on the card to drop it instead.
+
+- **While it runs**, the card has a spinner. Its terminal icon (**Show in the terminal**) opens its terminal, to answer a question it asks; **✕** stops it, and then nothing is sent.
+- **It runs right away**, even while the agent is working. Other cards and files in the box stay for your message.
+- **Your login shell runs it**, as a new terminal would, but not your interactive setup: aliases and functions you set up only in `.zshrc` or `.bashrc` aren't there.
+- **To send a message that starts with !**, put a space before it.
+- Only in the desktop app, and only in the chat's own box. On the phone or in a side chat a message starting with `!` is sent as it is. With an older Nushi daemon the box says **Running commands needs a newer daemon** and runs nothing; after an update, the new daemon takes over once nothing is running.
+
 ## Send while the agent is working
 
 You can send a message before the agent finishes. Type your message, then:
 
 - **⏎, or the Queue button,** puts it in line, as a pill over the box. If the agent takes input while it works, it gets the message right away. Otherwise the message goes when the current turn ends. You can edit or remove a pill, or send it now.
 - **⌘⏎, or the Stop and send button,** stops what the agent is doing and sends your message at once.
+
+With **Enter starts a new line** on, **⌘⏎** queues and **⇧⌘⏎** stops and sends. The box's hint and the buttons' tooltips show the keys.
 
 ## Stop the agent
 
@@ -138,6 +172,8 @@ Each step the agent takes (a tool call) has a row that ends with how long it ran
 - Nothing shows for a call that took under a second.
 - Calls from before Nushi saw the chat (resumed from a terminal, or replayed by the agent) have no time.
 - A call still running when the turn ends stops counting there.
+
+A call to an MCP server's tool reads as the server and the tool, such as **github · search_issues**, in Claude and Codex chats alike. Click it to see what the agent sent (**Input**) and what came back (**Output**). Calls made while an older Nushi ran show as the agent named them until Nushi restarts on its own.
 
 A subagent is a helper the agent starts for part of a task. Its row shows how many tools it used and the time it actually worked, such as **6 tools · 3m 12s**. Its clock stops while it waits for a message. Once a Claude subagent is done, its row also shows the tokens it used, before the time: **39 tools · 182k tokens · 7m 55s**, then a check mark. Other agents don't report tokens, so their subagents show only the tools and the time. No cost shows: Claude counts a subagent's cost in the chat's total, not on its own.
 
@@ -260,7 +296,7 @@ Settings has a Usage page: what your chats spent and the tokens they used, by da
 3. Point at a day in the chart for its spend, tokens and turns.
 4. Click a chat under **Costliest chats** to open it.
 
-Spend is what the agent reports. On a subscription that's what the API would charge for the same tokens, not what you pay. Codex and Ante report no cost, so the page says so and counts their tokens. A limit shows as the agent last said it, and changes only while one of its chats runs. Usage counts from the first turn after you updated to a version that keeps it; workflows' agents and the Context widget's `/context` aren't counted. The phone doesn't have this page.
+Spend is what the agent reports. On a subscription that's what the API would charge for the same tokens, not what you pay. Codex and Ante report no cost, so the page says so and counts their tokens. A limit shows as the agent last said it, and changes only while one of its chats runs. Usage counts from the first turn after you updated to a version that keeps it; turns Nushi runs out of sight, such as the Context widget's check or a workflow's agents, aren't counted. The phone doesn't have this page.
 
 ## Good to know
 
@@ -269,5 +305,6 @@ Spend is what the agent reports. On a subscription that's what the API would cha
 - **The card at the bottom of the sidebar** counts the agents that are working, awake and asleep, and shows how much memory Nushi uses. Click the memory to see each awake chat's share, with **Sleep** beside it.
 - **Idle chats sleep** after 30 minutes: the agent stops, and your next message wakes it. A sleeping chat's row in the sidebar has no dot and is faint and in italics (unless a turn it finished is still unseen); its header says **Asleep**. Change it in **Settings › General › Sleep idle chats**.
 - **Old chats stay asleep after Nushi restarts.** Looking at one doesn't start its agent. Your next message does. A chat you used in the hour before the restart wakes when you open it.
+- **An agent that quits says why.** The chat's notice, or the error when a chat can't start, gives how it ended (`exit 1`) and the error line it printed last, with anything that looks like a key masked; when its CLI is a version Nushi wasn't tested with, it also says which versions it was. In **New chat** that agent is dimmed with its reason beside it, on up to two lines; hover over it for all of it. Its whole output is in the daemon's log: **Settings › Logs & advanced › Show logs**.
 - **Rewind, forks and side chats** show only for agents that support them.
 - **Don't use a session in Nushi and a terminal at once.** Both would write to it.

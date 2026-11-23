@@ -10,7 +10,7 @@ A **skill** is a short set of instructions an agent picks up when a task needs i
 ## See an agent's skills
 
 1. Go to **Settings › Skills**.
-2. Next to **For**, pick the agent. Next to **in**, pick the folder.
+2. Next to **For**, pick the agent. It starts on the chat's agent, or with no chat on the agent a new chat would use. Next to **in**, pick the folder.
 3. Skills are grouped: **Yours** (every folder), **This project**, **Shared**, and the agent's own. Claude also shows **Built in**, a group for each plugin, and **Plugins**.
 
 Each skill shows its description and roughly how many tokens it adds to every chat. Type in the search box to filter the list.
@@ -43,13 +43,13 @@ Click **New skill…**. Nushi opens a new chat with the picked agent and puts a 
 2. Next to **In**, pick the folder.
 3. Claude's servers are grouped by where they're saved: **User** (yours, every folder), **Project** (the repository's, shared with everyone on it), **Local** (yours, this project only), **Plugins** and **claude.ai**. Ante's servers have their own list.
 
-Each server shows its state, such as **Connected**, **Failed to connect**, **Needs login** or **Off**. **Check again** checks them all. For **Needs login**, click **Log in** and finish in your browser.
+Each server shows its state, such as **Connected**, **Failed to connect**, **Needs login** or **Off**. **Check again** checks them all. In a folder that brings code Claude would run and nobody trusted yet, Claude's servers show **Not checked**: checking runs Claude there, so start a chat in the folder and choose **Start anyway** first. Where Nushi asks about the folder on every start (it can't read or vouch for its settings), the servers stay unchecked. For **Needs login**, click **Log in** and finish in your browser.
 
 ## Add, edit or remove a server
 
 1. Click **Add server**, then pick the agent: **For Claude…** or **For Ante…**.
 2. Enter a **Name**. For Claude, pick a **Scope**: **User**, **Project** or **Local**.
-3. Pick a **Transport**. For **stdio**, enter the **Command** and the **Arguments, one per line**. For **HTTP** or **SSE**, enter the **URL**. Ante doesn't offer SSE.
+3. Pick a **Transport**. For **stdio**, enter the **Command** and the **Arguments, one per line**. For **HTTP** or **SSE**, enter the **URL** and any **Headers**. Ante doesn't offer SSE, and sends headers only from version 0.2.15 on: on an older Ante, run `ante update` first.
 4. Click **Add**.
 
 Have a config to paste? Click **Edit as JSON**. To change a server later, use **⋯ › Edit…** or **⋯ › Remove…** on its row.
@@ -74,6 +74,6 @@ A running chat keeps its servers until it restarts. After a change, the chat's *
 
 - Changed something in a terminal? Click **Refresh** on Skills or **Check again** on MCP servers.
 - A greyed-out switch is set in another file. Hover over it to see which one.
-- A Claude server with a URL has **⋯ › Log out**, which forgets its sign-in.
+- A server with a URL has **⋯ › Log out**, which forgets its sign-in. Ante needs 0.2.15 or later for it; an older one says to update.
 - Claude and Codex chats also get a few tools from Nushi itself, such as opening a file in the Files pane. They don't show in these lists.
 - To see which agents Nushi found, or to set up Codex, open **Settings › Agents**. [Getting started](Getting-started) walks through it.

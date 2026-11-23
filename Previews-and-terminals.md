@@ -79,6 +79,8 @@ A dot by the file's name means it has unsaved changes. With your next message, N
 
 If the agent changes the lines you're editing, you see **Changed on disk**, with **Compare**, **Overwrite with mine** and **Use theirs**.
 
+If the file grows past 1 MiB while you have unsaved changes, they can't be saved, but they stay on show under **Read-only: it’s over 1 MiB.** Select and copy them before you discard them.
+
 ## Right-click in a file
 
 Right-click in a file's text in the Files pane to get an editor's menu.
@@ -135,9 +137,11 @@ Terminals keep running after you quit the app, because Nushi's background servic
 
 ![A terminal under a chat, showing a test run](https://raw.githubusercontent.com/afrase/nushi/main/docs/images/terminal.png)
 
-## Run a command from the chat
+## Run a code block from the chat
 
-When the agent suggests a shell command in a code block, click **▷** next to the copy button. Nushi types it into one of the chat's terminals for you. When the command finishes, a card with its output appears in the message box. The card goes to the agent with your next message. To leave it out, point at the card and click its **✕**.
+When the agent suggests a shell command in a code block, click **▷** next to the copy button. Nushi types it into one of the chat's terminals for you. When the command finishes, a card with its output appears in the message box. Click the card to see the output. A command that failed shows its exit in red. The card goes to the agent with your next message. To leave it out, point at the card and click its **✕**.
+
+In the chat, your message shows each command it carried as a card with its exit. Click the card to see the output.
 
 ## Good to know
 

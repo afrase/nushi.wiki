@@ -6,14 +6,14 @@ On Linux, use Ctrl wherever this page says ⌘.
 
 ## Connect GitHub
 
-If you already use the `gh` command-line tool and are signed in (`gh auth login`), you're done. Nushi uses the same login.
+If you already use the `gh` command-line tool and are signed in (`gh auth login`), you're done. Nushi uses the same login. It asks `gh` for it, so `gh` must stay installed and up to date, even if your token is in `GH_TOKEN`; without it, or if it fails, Settings › GitHub says why and you can paste a token instead.
 
 To check, or to use a token instead:
 
 1. Open **Settings › GitHub**. Under **Accounts** you see who you're signed in as, **Signed in** once GitHub has answered, and under it what's left of this hour's requests. The **⋯** beside it shows the token's kind and scopes.
-2. To add a token, click **Add a token**, fill in **Host** (for example `github.com`) and **Token**, then click **Add**.
+2. To add a token, click **Add a token**, fill in **Host** (for example `github.com`) and **Token**, then click **Add**. Links to that host get chips right away, without restarting Nushi.
 
-A classic token with the `repo` and `read:org` scopes covers everything. Nushi keeps it in your system keychain and sends it only to its own host.
+A classic token with the `repo` and `read:org` scopes covers everything. Nushi keeps it in your system keychain and sends it only to its own host. **Remove token…** in the **⋯** deletes it from there. If the keychain won't let it (a dismissed prompt, no keyring), the token is still removed from Nushi (the host goes back to your `gh` login, if you have one), and the token stays there. Nushi says so in a note naming the item ("Nushi: GitHub token for" and the host) for you to delete there.
 
 ## See your pull requests
 

@@ -73,6 +73,7 @@ The chip next to the chat's title shows the first pull request, and `+2` for the
 The tab looks like the pull request's page on GitHub, so what you know from there works here. Click **Pull request** next to **Chat** and **Changes** at the top of the chat, or press ⌃⌘3 (Ctrl+Alt+3 on Linux).
 
 - **Merge status** and **Submit review** are at the right of the title. Scroll down and a slim bar at the top keeps the state, number, title and both buttons in view.
+- Above them, the tab says when the pull request was last read (**Updated 2m ago**). It asks GitHub again each minute; to ask now, click **Refresh** (↻) beside that line or press ⌘R (Ctrl+R on Linux). It says **refreshing** while it asks (for a moment at least, so you see it ran even when nothing changed), then **Updated just now**, or **Couldn't refresh** in red if GitHub can't be reached.
 - **Four tabs**: **Overview**, **Commits**, **Checks** (every check, with **Re-run failed**) and **Files changed** (the diff, with review threads at their lines).
 - **Overview** starts with the **merge status card**: whether it can merge and what blocks it, the merge button, and three segments, **Checks**, **Comments** and **Approvals**. Click a segment to see its list.
 - Under the card are the description, the **Comments** (filter them by **All**, **Unresolved** or **Mine**; the box to write one comes first, then the newest), and the latest commits. Reviewers, assignees and labels are at the right.
@@ -86,7 +87,7 @@ The tab looks like the pull request's page on GitHub, so what you know from ther
 2. Each item goes into the chat's message box as a card, quoting the comment or the failing log.
 3. Add anything you want to say, and send.
 
-**Fix checks** in the **Checks** tab sends every failed check at once.
+**Fix checks** in the **Checks** tab sends every failed check at once. As on GitHub, a cancelled check counts as failed and a neutral one as passed.
 
 ## When checks fail
 
@@ -156,6 +157,6 @@ After the merge, **Clean up…** offers to delete the worktree and branches and 
 - A chat's row in the sidebar gets a red dot while its checks fail, and an amber one while they run.
 - For a pull request from a fork, the chat's branch isn't linked to the fork, so a push from the chat doesn't reach the pull request.
 - A fine-grained token works, but sees only one owner's repositories and can't show checks.
-- While Nushi runs it checks your chats' pull requests' state once a minute, every 5 minutes while its window is in the background. It reads a whole pull request only while the GitHub view or its Pull request tab shows it, and only writes what you send.
+- While Nushi runs it checks your chats' pull requests' state once a minute, every 5 minutes while its window is in the background. It reads a whole pull request only while the GitHub view or its Pull request tab shows it, and only writes what you send. The GitHub view refreshes each minute while it shows and Nushi is in front; if a refresh fails, the bar (and a pull request's page) says, in red, **Couldn't refresh · as of** when what shows is from. A pull request's page always says at its top right when it was last read (**Updated 2m ago**), and **refreshing** while it asks again. With a pull request open in the GitHub view, the bar's **Refresh** (or ⌘R) refreshes that pull request.
 - Text you're writing in a reply or review stays if you switch to another chat. It's lost if you quit Nushi.
 - The [Phone](Phone) shows a one-line pull request summary in the chat (`+2` for the others) and the link chips, but has no Pull request tab.

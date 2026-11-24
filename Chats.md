@@ -94,7 +94,7 @@ Nushi comes in a few color themes, each with a dark and a light look. Settings s
 2. Under **Theme**, pick **System**, **Light** or **Dark** beside **Mode**. **System** follows your computer.
 3. Click a theme's card. The picked one has a ring and a check.
 
-To make your own, click **New from** and the theme's name: Nushi writes a JSON file of its colors to the themes folder, which **Show folder** opens. Change the colors in the file; Nushi reads it again as you save it.
+To make your own, click **New from** and the theme's name: Nushi writes a JSON file of its colors to the themes folder, which **Show folder** opens. Change the colors in the file; Nushi reads it again as you save it. If a save breaks the file, Nushi keeps its last good colors and says what's wrong on its card.
 
 ## Change the fonts
 
@@ -283,7 +283,7 @@ A match further up than what's loaded takes a moment: Nushi loads that part of t
 
 ## Find an old chat
 
-- **⌘K** finds any chat by title.
+- **⌘K** finds any chat by title. Press it again to close the palette; ⌘P there opens a file instead.
 - **Settings › Chat history** lists past chats, searchable by title and folder. Click a title to open it.
 - For a session you started in a terminal, press **⌘N**, highlight the agent and click **Sessions** (or →).
 
@@ -306,5 +306,6 @@ Spend is what the agent reports. On a subscription that's what the API would cha
 - **Idle chats sleep** after 30 minutes: the agent stops, and your next message wakes it. A sleeping chat's row in the sidebar has no dot and is faint and in italics (unless a turn it finished is still unseen); its header says **Asleep**. Change it in **Settings › General › Sleep idle chats**.
 - **Old chats stay asleep after Nushi restarts.** Looking at one doesn't start its agent. Your next message does. A chat you used in the hour before the restart wakes when you open it.
 - **An agent that quits says why.** The chat's notice, or the error when a chat can't start, gives how it ended (`exit 1`) and the error line it printed last, with anything that looks like a key masked; when its CLI is a version Nushi wasn't tested with, it also says which versions it was. In **New chat** that agent is dimmed with its reason beside it, on up to two lines; hover over it for all of it. Its whole output is in the daemon's log: **Settings › Logs & advanced › Show logs**.
+- **A dialog that asks something keeps the keys.** While it's open, the app's keys and the menu bar's items do nothing (but Quit), so the chat it names can't change under it. Answer it or press **Cancel** first.
 - **Rewind, forks and side chats** show only for agents that support them.
 - **Don't use a session in Nushi and a terminal at once.** Both would write to it.

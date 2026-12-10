@@ -49,7 +49,7 @@ If macOS asks whether Nushi Daemon may update other apps, allow it. If the card 
 
 To look for a new version now, click **Check now** in **Settings › General › Updates**. The row under it says what it found, for example "Last checked just now, up to date". From the command palette, **Check for updates** says it in a message at the top of the window. Click **×** to close the message, or let it go by itself after a few seconds.
 
-After an update, Nushi opens where you were: the same chat (or GitHub or Jira, on the pull request, issue or list you had open), with Back and Forward as they were, and each chat on its tab with its panes, browser tabs and terminal tab, scrolled to where you were reading, Changes on the same diff. After an update, the daemon (what runs your chats) moves to the new version by itself once no chat is working, background tasks included (when one ends, it also waits for the agent to start answering it, up to 30 seconds). Meanwhile a bar says **Nushi will update its daemon when the chats are idle**, with **Restart now**. If the daemon is much older than the app, the window shows only **The daemon is older than this app** until it has moved over, with what it's waiting for. Wait for your chats to finish, or click **Restart daemon**. Restarting stops running turns and restarts terminals, so it asks first when something is running.
+After an update, Nushi opens where you were: the same chat (or GitHub or Jira, on the pull request, issue or list you had open), with Back and Forward as they were, and each chat on its tab with its panes, browser tabs and terminal tab, scrolled to where you were reading, Changes on the same diff. After an update, the daemon (what runs your chats) moves to the new version by itself once no chat is working, background tasks included (when one ends, it also waits for the agent to start answering it, up to 30 seconds). Meanwhile a bar says **Nushi will update its daemon when the chats are idle**, with **Restart now**, and **Settings › General › Updates** names both versions, the app's and the daemon's, with the same **Restart now**. If the daemon is much older than the app, the window shows only **The daemon is older than this app** until it has moved over, with what it's waiting for. Wait for your chats to finish, or click **Restart daemon**. Restarting stops running turns and restarts terminals, so it asks first when something is running.
 
 You see **Update** only if you installed Nushi with Homebrew. Otherwise the card has **Download**. It opens the release's page. Install the new version the same way you installed Nushi.
 
@@ -132,9 +132,9 @@ You can still type while the agent works. ⏎ queues your message until the agen
 
 Your settings are also a file, `settings.json`, as in VS Code. It holds only what you changed, and you can add comments. Change a setting in Settings and the file changes; save the file and Nushi applies it at once.
 
-1. Open **Settings** and click **Edit as JSON** at the top of the page. The file opens in Settings, in place of the rows.
+1. Open **Settings** and click **Edit as JSON** at the top right, beside the ×. It's there on every page. The file opens in Settings, in place of the rows.
 2. Change a value, for example `"terminal.fontSize": 14`, and press ⌘S. It applies at once.
-3. Click **Show rows** to go back to the rows.
+3. Click **Show rows**, in the same place, to go back to the rows. Or pick a page on the left.
 
 As you type, a list suggests what can go there, as in VS Code. Type `"` where a setting goes to see every setting you haven't set, each with its default and, for the picked one, what it does; keep typing to narrow it (`"tfs` finds `terminal.fontSize`). After a setting's `:`, it lists the values it takes.
 
@@ -142,13 +142,13 @@ As you type, a list suggests what can go there, as in VS Code. Type `"` where a 
 - Press Esc to close the list, or ⌃Space (⌘I on a Mac) to open it where you are.
 - ⌘Z takes back the whole suggestion at once.
 
-To edit it in your own text editor instead, click **Open in… › Your editor**. A save there applies the same way.
+To edit it in your own text editor instead, click **Open in…** (the icon beside **Save**) › **Your editor**. A save there applies the same way.
 
 The **Default settings** tab beside the file lists every setting at its default, with what it does. Copy a line from it into settings.json to change that setting.
 
 A row you changed says **Changed**. Hover over it and click **⋯** (or right-click the row) to reset it, show it in settings.json, or copy it.
 
-To copy your settings to another computer, use **Open in… › Show in Finder** and copy the file into the same folder there, or link it from your dotfiles. The file holds no account, token or allowed site.
+To copy your settings to another computer, use **Open in…** › **Show in Finder** beside **Save** and copy the file into the same folder there, or link it from your dotfiles. The file holds no account, token or allowed site.
 
 If you save a mistake, such as a missing comma, **Problems** under the file says **Error, Line 4: A comma is missing**; click it to go to the line. Saved from another editor, a notice says **settings.json has an error on line 4, so the last good settings are used**; click **Edit as JSON** and fix that line. Until then the rows can't change, and each page says so.
 

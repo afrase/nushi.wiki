@@ -10,13 +10,21 @@ The assistant is one long chat that keeps memory, runs schedules you ask for, an
 4. Optionally, write a few lines **About you**. They go in `SOUL.md` in its home, which you can edit later.
 5. Click **Turn on**. The **Assistant** place opens on **Today**.
 
-It runs in the mode you last picked for that agent; change it in the assistant's chat. It can use everything its agent's tools reach, mail and calendar included, and its schedules run with nobody pressing anything. It runs only while your Mac is awake and Nushi is running, so if **Start at login** is off, no runs happen until you open Nushi. If git can't run, Turn on says so and changes nothing: install the Command Line Tools first.
+It runs in the mode you last picked for that agent; change it in the assistant's chat. It can use everything its agent's tools reach, and gets mail, calendar and the like through MCP servers on its agent (see [MCP servers](#mcp-servers)). Its schedules run with nobody pressing anything. It runs only while your Mac is awake and Nushi is running, so if **Start at login** is off, no runs happen until you open Nushi. If git can't run, Turn on says so and changes nothing: install the Command Line Tools first.
 
-Once it's on, **Settings › Assistant** shows its agent and **Open home in Files**. Under **Instructions**, **Show** opens Nushi's own instructions for it, read only: Nushi keeps them and updates them with the app. **Edit your instructions** opens `SOUL.md` in the assistant's Files pane. Your instructions come after Nushi's and win where they differ, so you can change any behaviour there.
+Once it's on, **Settings › Assistant** shows its agent, with **Change…**, the **Offers** switch (replies end with up to three things it could do next; see [Offers](#offers)), and **Open home in Files**. Under **Instructions**, **Show** opens Nushi's own instructions for it, read only: Nushi keeps them and updates them with the app. **Edit your instructions** opens `SOUL.md` in the assistant's Files pane. Your instructions come after Nushi's and win where they differ, so you can change any behaviour there.
 
-To turn it off, click **Turn off…** there. Schedules stop and the place hides. Its home, memory, list and chat stay, and come back when you turn it on again, on the same agent. Times that passed while it was off don't run.
+To move it to another agent:
 
-Turning it off deletes nothing. Its home, its history and its chat stay in Nushi's data folder (**Open home in Files** shows where), and its agent keeps its sessions as for any chat. Nushi can't delete them from the app yet; uninstalling with `--zap` deletes them with the rest of Nushi's data.
+1. In **Settings › Assistant**, click **Change…** beside its agent.
+2. Pick the **Agent**. The sheet says what changes: that agent's last mode and its MCP servers apply (mail and calendar work only if that agent has them), and the chat carries on, the new agent starting a fresh session with the assistant's memory and the latest talk.
+3. Click **Switch**.
+
+While a turn runs, a question waits, a side chat is open, messages or a scheduled run wait, or the dream runs, the sheet says what to finish first and **Switch** changes nothing. The old agent's sessions stay in its own history.
+
+To turn it off, click **Turn off…** there. Schedules stop and the place hides. Its home, memory, list and chat stay, and come back when you turn it on again, on the agent it had or another you pick in the sheet. If that other agent can't take it over yet, the sheet says why and the assistant stays off. Times that passed while it was off don't run.
+
+Turning it off deletes nothing. Its home, its history and its chat stay in Nushi's data folder (**Open home in Files** shows where), and its agent keeps its sessions as for any chat. Nushi can't delete them from the app yet; uninstalling with `--zap` deletes them with the rest of Nushi's data. A few things stay outside it too, such as an MCP server's sign-in: [What stays on disk](https://github.com/afrase/nushi/blob/main/docs/assistant.md#what-stays-on-disk) lists them.
 
 Nushi keeps every version of the home in a git store beside it, outside the home: it commits before each run, before and after each dream, and when a schedule changes. Your own git settings and hooks aren't used there.
 
@@ -41,7 +49,7 @@ After Nushi restarts, the assistant's chat stays asleep until you send it someth
 
 Its messages offer no Rewind to here or Fork from here, since the assistant keeps one chat that only goes forward. A side chat still opens from a selection, as in any chat, but it has no **Keep as chat**: it would copy the assistant's whole conversation into a chat of its own.
 
-The assistant's chat is never forked, renamed, pinned, archived, rewound or deleted, so those aren't in its menus. It has no context meter or **Compact**: Nushi moves it to a fresh session on its own.
+The assistant's chat is never forked, renamed, pinned, archived, rewound or deleted, so those aren't in its menus. It has no context meter or **Compact**: Nushi moves it to a fresh session on its own, and does so at once when its session can't be opened again, or when a reply fails before the agent ran any tool (your message then goes once more).
 
 ## Schedules
 
@@ -49,7 +57,7 @@ A schedule is a prompt the assistant runs on its own at set times: every weekday
 
 1. Open the **Assistant** place and click **Schedules**.
 2. Each row shows the schedule's name, **When** it runs in words, its **Last run**, its **Next run**, an **On** switch and **Run now**.
-3. Click a row to open its file in the Files pane, where you can edit it.
+3. Click a row to open its sheet on the right.
 
 - **On** turns a schedule off or on. Turning one on never runs a time that already passed today.
 - **Run now** runs it at once. While a run goes, the button stays where it is, held down with a spinner on it, and **Last run** says **Running 4 min** (the dream's **Dreaming 4 min**, in Today's **Coming up** too), or **Waiting for you** when it needs an answer in the chat.
@@ -60,7 +68,20 @@ A schedule is a prompt the assistant runs on its own at set times: every weekday
 
 On **Today**, the **Coming up** card in the column lists each schedule's next run ("Tonight 03:00", "Tue 08:00 to 10:00", "Off"). A missed run comes first, with why and **Run now**.
 
-To change a schedule, ask the assistant, or edit its file.
+To change a schedule, ask the assistant, edit its file, or use its sheet:
+
+1. Click its row on **Schedules**. Its sheet opens on the right; in a narrow window it covers the table, and the back arrow returns to it.
+2. Change its **Name**, **When** (its reading in words shows under it as you type, or why it doesn't read) or the **Task**.
+3. Click **Save**. Only a when that reads is saved. **Saved** shows beside the button until your next change.
+
+- **On** in the sheet acts at once, as the row's switch does, and so does **Run late if missed**. Neither saves what you typed in the fields.
+- If the file changed while the sheet was open (the assistant edited it, say), **Save** and **Run late if missed** write nothing: the sheet says so and shows the file's new text, for you to change again.
+- Closing the sheet, or clicking another row, with changes not saved asks first: **Discard** drops them, **Cancel** keeps the sheet. Leaving **Schedules** drops them without asking.
+- **Delete…** removes a schedule's file after you confirm; the home's history keeps it. The dream has no **Delete…**: turn it off instead.
+- A file that doesn't read shows why at the top of its sheet, with what the file holds in the fields. Fix them and click **Save** to write the file again.
+- **Stop**, at the end of **Last run**, stops the run going now, with a spinner on itself while it does. It's off while nothing runs, and while a run waits behind another turn (the sheet says **Waits for the current turn**): that run starts after the turn. If the run ended just as you pressed it, the sheet says so and nothing else is stopped.
+- **Open in Files** opens the file itself.
+- A change saved in the sheet gets no notice in the chat, and a time already past today doesn't run because of it.
 
 ## The dream
 
@@ -69,7 +90,72 @@ Each night the assistant tidies its memory from the days of its chat: the dream.
 - It's the **Dream** row on **Schedules**, at 03:00 unless you ask for another time. Unlike your schedules, it may run late: if the Mac was asleep or Nushi wasn't running, it runs at the first chance after. It runs only when there's new chat to dream.
 - **Dream now** on its row runs it at once, today's chat included.
 - On **Today**, the **Last night** card says when the last dream ran and what it reported, or **Failed** with why, or **Stalled** when it has shown no sign of life for a while.
-- With the dream off, **Last night** says **Memory is not tidied**, with **Turn on**. To stop a dream that's running, turn the assistant off.
+- With the dream off, **Last night** says **Memory is not tidied**, with **Turn on**.
+
+To change the dream, ask the assistant ("dream at 5 instead of 3, and never merge anything about the hiring plan"), or use its sheet:
+
+1. Click the **Dream** row on **Schedules**.
+2. Change **When**, or write **Your dream rules**: plain words that win over the built-in steps. **Show built-in steps** shows those steps, to read.
+3. Click **Save**.
+
+- **On** turns the dream off or on at once.
+- **Dream now** runs it at once, as on its row.
+- If `schedules/dream.md` doesn't read, its sheet says why, and **Restore** writes back the newest version that read (or the default). While the file reads, **Restore** is off: there's nothing to restore.
+- **See or undo in Memory** opens the **Memory** page, where each dream's changes show and the last can be undone.
+- **Stop** at the end of its **Last run** stops a dream that's running. Its days of chat are dreamed again next time.
+
+## Memory
+
+The **Memory** page shows what the assistant keeps and what the last dream changed in it, and steps a dream back when it got something wrong.
+
+1. Open the **Assistant** place and click **Memory**.
+2. On the left are its files: `MEMORY.md` with its line count, each topic in `memory/`, **journal** with its day count (a click shows the newest day), and `SOUL.md`. Click one to read it on the right; **Open in Files** opens it to edit, and **Open home in Files** the whole home.
+3. Over the file, the **Last dream** card shows when it ran, how many lines it added and removed, the days of chat it took, and each line under its file's name: added with a plus, removed struck through. **The dream's report** opens what the dream said it did. **Earlier dreams** lists the ones before.
+
+- **Undo last dream** puts memory back as it was before that dream. If a turn is running, it waits for the turn to end, with a spinner on the button. The card then shows **Undone**, strikes its lines, and names the dream the next press steps back ("Pressing it again undoes the dream of Sun 13 Dec."). The next dream does those days again.
+- If memory changed since in a way the undo can't merge, nothing is changed: the files from before the dream go to `restored/` and the card says where, with **Open in Files**.
+- Undo leaves `chat/`, the conversation record, alone. When a dream changed `chat/` itself, the card says so with **Restore**, which puts those files back and keeps what was said since.
+- **Dream now** runs the dream at once; its lines show as placeholders until it ends.
+- The card warns when a dream removed more than a quarter of memory's lines, when it was the first with new dream rules, when the last dream failed or stalled, and when `schedules/dream.md` is off (**Turn on**), missing or can't be read (**Restore** brings back its last good version).
+
+On **Today**, **Last night** shows the same counts and warnings, with **See or undo in Memory**.
+
+In a narrow window the files are a menu over the card.
+
+## Offers
+
+The assistant ends most replies with up to three things it could do next, as buttons under the reply ("Prep notes for the 1:1 with Ben"). Press one to send its words as your message, just as if you had typed them.
+
+- The pressed button fills with a check, on the Mac and the phone, and stays so after a relaunch. The others stay pressable, older ones too: the assistant sees the date.
+- Typing works as well ("the second one, but shorter").
+- A side chat opened from the assistant's chat shows its offers as buttons too, and a press sends into the side chat.
+- A button always shows all its words, wrapped to at most three lines. An offer too long for that shows as plain text under the reply, with no button. One that starts with `/`, or holds hidden or direction-changing characters, gets no button either.
+- A schedule that missed its time leaves one line in the chat ("Friday wrap-up did not run at 16:00. Run it now?") with **Run now**, which runs it. The button shows pressed once the schedule has run. Only its latest miss is offered; older ones are on **Schedules**. The phone shows the line without the button.
+
+To stop offers, uncheck **Offers** in the place's **⋯**, turn off its switch in **Settings › Assistant**, or ask ("stop offering things"). The buttons go at once, on the Mac and the phone, and from its next session the assistant ends replies without them. While they're off, **Today**'s column starts with an **Offers** card saying so, with **Turn on**; asking ("offer things again") works too. The switch is kept in `options.json` in the assistant's home. If that file can't be read, the card says why, with **Restore**, which writes it again as it last read.
+
+## MCP servers
+
+Mail, calendar and the like reach the assistant through MCP servers on its agent. Your own servers apply as in every chat; one added for **This assistant only** goes in the home's `.mcp.json` and reaches only the assistant.
+
+The **MCP servers** card in **Today**'s column lists the servers its agent uses in the home, each with its state. For an agent whose MCP config Nushi doesn't read, it says the servers are in that agent's own config.
+
+To add a server for the assistant:
+
+1. In **Today**'s **MCP servers** card, click **Add…** (or **Manage…** once it has some), or choose **MCP servers…** in the assistant's **⋯**.
+2. Settings › **MCP servers** opens on the assistant's home and its agent. Click **Add server**.
+3. **This assistant only** is picked. Choose **Yours** instead for a server every chat should have.
+4. Fill in the server and click **Add**.
+
+In the home, a Claude server of yours has no switch: turning it off there, in Nushi or in a terminal, would change Claude's own settings, so remove it or keep it on. A server in **This assistant only** keeps its switch. **Local** isn't offered in the home, nor PiG's project servers. A Claude server in **This assistant only** reads **Ready**: Claude asks about project servers only in a terminal, and the assistant's chat loads it as it is. **Log in** signs in to a server here as anywhere else; the sign-in stays in the agent's own store.
+
+## Other chats
+
+The assistant can read what your other chats did, to tell you what's left or plan your day. Ask it ("what did I do yesterday?", "what's still open from this week?").
+
+- It reads each chat's prompts and closing replies with their times, archived chats included, from Nushi's own copy of each chat. It doesn't wake a chat or ask its agent.
+- A chat with **Keep transcripts** off shows only its title and when it last changed.
+- While the assistant is on, your Claude, Codex, Freehand and OpenCode chats can read the same, so you can ask there too.
 
 ## On the phone
 
@@ -77,4 +163,4 @@ While the assistant is on, **Assistant** is the first row in the phone's chat li
 
 The phone has only the chat: **Today**'s column, **Schedules** and its settings are on the Mac. Its **⋯** has no **Rename**, **Fork**, **Pin** or **Archive**, as on the Mac. To change a schedule or your list from the phone, ask in the chat.
 
-The phone's web app is updated with stable releases, so during a beta the phone shows the assistant's chat as a plain chat among the others. Its notifications come from your Mac, so they already say **Assistant**, and a run that stayed quiet sends none.
+The phone's web app is updated with stable releases, so during a beta the phone shows the assistant's chat as a plain chat among the others: offers are lines of text with no buttons, and a missed run's line has no **Run now**. Its notifications come from your Mac, so they already say **Assistant**, and a run that stayed quiet sends none.

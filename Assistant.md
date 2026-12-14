@@ -24,9 +24,11 @@ While a turn runs, a question waits, a side chat is open, messages or a schedule
 
 To turn it off, click **Turn off…** there. Schedules stop and the place hides. Its home, memory, list and chat stay, and come back when you turn it on again, on the agent it had or another you pick in the sheet. If that other agent can't take it over yet, the sheet says why and the assistant stays off. Times that passed while it was off don't run.
 
-Turning it off deletes nothing. Its home, its history and its chat stay in Nushi's data folder (**Open home in Files** shows where), and its agent keeps its sessions as for any chat. Nushi can't delete them from the app yet; uninstalling with `--zap` deletes them with the rest of Nushi's data. A few things stay outside it too, such as an MCP server's sign-in: [What stays on disk](https://github.com/afrase/nushi/blob/main/docs/assistant.md#what-stays-on-disk) lists them.
+Turning it off deletes nothing. Its home stays in `~/.nushi/assistant` (**Open home in Files** shows it), its history and its chat in Nushi's data folder, and its agent keeps its sessions as for any chat. Nushi can't delete them from the app yet. Uninstalling, `--zap` included, leaves the home: it is the assistant's memory, and a Nushi installed again takes it up. `--zap` deletes the history and the chat with the rest of Nushi's data.
 
-Nushi keeps every version of the home in a git store beside it, outside the home: it commits before each run, before and after each dream, and when a schedule changes. Your own git settings and hooks aren't used there.
+Until beta 3 the home was in Nushi's data folder. The first start of beta 3 moves it to `~/.nushi/assistant` by itself, and a line in the chat says so; the chat goes on in a fresh session there. In a terminal in the new home, Claude asks again whether to trust the folder and its MCP servers, and its list of sessions there starts at the move (an older session still resumes by its id). If the move can't happen yet, the chat says why and the home stays where it was. A few things stay outside it too, such as an MCP server's sign-in: [What stays on disk](https://github.com/afrase/nushi/blob/main/docs/assistant.md#what-stays-on-disk) lists them.
+
+Nushi keeps every version of the home in a git store in its data folder, outside the home: it commits before each run, before and after each dream, and when a schedule changes. Your own git settings and hooks aren't used there.
 
 **Settings › Chat history** never lists the assistant's chat: its copy is always kept, and every word is also in its home's `chat/` folder.
 
@@ -38,6 +40,14 @@ While the assistant is on, **Assistant** sits at the top of the sidebar, under *
 - **Find** (⌘F) searches the whole chat. From Schedules it goes back to Today first.
 - **⋯** has **Open home in Files**, the agent it runs on (opens **Settings › Assistant**), and **Turn off assistant…**.
 - Files, a side chat and the browser open on the right, as in any chat, and stay there when you switch pages.
+
+**Notes** in the column lists the documents the assistant wrote for you, newest first: meeting notes, a page that tracks something. Ask for one ("keep notes of my 1:1s with Hazel") and it writes it in its home's `notes/` folder, one file per person or topic, and keeps it up to date.
+
+1. On **Today**, find **Notes** in the column on the right.
+2. Click a note to open it in the Files pane beside the chat: Markdown shows rendered, a page in the preview.
+3. With more than six, click **All N in Files** to see the whole folder in the Files pane.
+
+Each row shows the note's title (its first heading, or the file's name) and when it last changed. The list updates as the assistant finishes a turn and as the folder changes. With none yet, Notes says so.
 
 The assistant's chat runs for months, so a line across it marks where each day starts ("Monday 14 December"). A turn a schedule started shows a small clock with the schedule's name and the time it ran ("Morning prep, 08:47") in place of the schedule's own words, which are in its file.
 
@@ -124,9 +134,10 @@ In a narrow window the files are a menu over the card.
 
 ## Offers
 
-The assistant ends most replies with up to three things it could do next, as buttons under the reply ("Prep notes for the 1:1 with Ben"). Press one to send its words as your message, just as if you had typed them.
+When a reply leaves a useful next step, the assistant ends it with an offer, as a button under the reply ("Prep notes for the 1:1 with Ben"). Most replies have none; usually it is one, at most three. Press one to send its words as your message, just as if you had typed them.
 
-- The pressed button fills with a check, on the Mac and the phone, and stays so after a relaunch. The others stay pressable, older ones too: the assistant sees the date.
+- Only the latest reply has them. Once you send a message, typed or by pressing one, they go at once, and they don't come back under that reply, after a relaunch either. A scheduled run that follows the reply takes them away too, unless it stays quiet.
+- If the message doesn't go after all (the send fails, you take it back out of the queue, or Stop takes it back), they come back.
 - Typing works as well ("the second one, but shorter").
 - A side chat opened from the assistant's chat shows its offers as buttons too, and a press sends into the side chat.
 - A button always shows all its words, wrapped to at most three lines. An offer too long for that shows as plain text under the reply, with no button. One that starts with `/`, or holds hidden or direction-changing characters, gets no button either.

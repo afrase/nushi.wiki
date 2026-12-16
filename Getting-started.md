@@ -146,9 +146,15 @@ To edit it in your own text editor instead, click **Open in…** (the icon besid
 
 The **Default settings** tab beside the file lists every setting at its default, with what it does. Copy a line from it into settings.json to change that setting.
 
+What you pick in a menu or a pane is a setting too, with no row in Settings: the sidebar's Arrange menu (`sidebar.groupBy`, `sidebar.sortBy`, `sidebar.sortAscending`, `sidebar.rowShows`) and each project's own sort (`sidebar.projectSorts`), the Files pane's tree, Word wrap, Blame and what git ignores (`files.showTree`, `files.wordWrap`, `files.blame`, `files.showIgnored`), the GitHub inbox's filters (`github.inbox.*`), the Jira lists' assignee menu (`jira.lists.assignee`) and the span on Settings › Usage (`usage.range`). Pick one and the file changes; save the file and the menu shows it.
+
+Your keys from **Settings › Keyboard shortcuts** are in the file too, only the ones you changed: `keyboard.shortcuts` for the app's and `vim.bindings` for Vim mode's. **Default settings** lists every action's name with its key.
+
 A row you changed says **Changed**. Hover over it and click **⋯** (or right-click the row) to reset it, show it in settings.json, or copy it.
 
-To copy your settings to another computer, use **Open in…** › **Show in Finder** beside **Save** and copy the file into the same folder there, or link it from your dotfiles. The file holds no account, token or allowed site.
+Switches that start something are settings too: **Start at login** (`startup.startAtLogin`, kept by macOS in Login Items, or Linux's autostart folder; turn it off there and the file follows), **Remote access** (`remote.enable`) and the assistant (`assistant.enable`, `assistant.agent`).
+
+To copy your settings to another computer, use **Open in…** › **Show in Finder** beside **Save** and copy the file into the same folder there, or link it from your dotfiles. The file holds no account, token, allowed site or paired phone. A file that turns on Start at login, Remote access or the assistant turns them on there too.
 
 If you save a mistake, such as a missing comma, **Problems** under the file says **Error, Line 4: A comma is missing**; click it to go to the line. Saved from another editor, a notice says **settings.json has an error on line 4, so the last good settings are used**; click **Edit as JSON** and fix that line. Until then the rows can't change, and each page says so.
 

@@ -69,7 +69,7 @@ A number on a tile counts that project's chats that need you. Hover over a tile 
 
 ## Sort a project's chats
 
-Each project can sort its chats its own way. Projects you don't change keep the order set in the Arrange menu's **Sort by**.
+Each project can sort its chats its own way. Projects you don't change keep the order set in the Arrange menu's **Sort by**. The Arrange menu's **Group by**, **Sort by** and **Show** are in your settings file as `sidebar.groupBy`, `sidebar.sortBy`, `sidebar.sortAscending` and `sidebar.rowShows`, and each project's own sort as `sidebar.projectSorts`, by the project's folder.
 
 1. Point at the project's name in the sidebar.
 2. Click the **⇅** button beside its **+**.
@@ -120,6 +120,8 @@ You can give any action its own key, or none. The menu bar, the command palette 
 If another action has that key, the row says which: click **Take it** to move it here, or **Cancel**. A key macOS, your desktop or a text box needs is refused, with the reason under the action's name.
 
 A key you chose is tinted in the accent colour, with an arrow beside it that puts the action's own key back. Point at a row (or Tab to it) for the **×**, which leaves its action with no key: its key then reads **None**. **Reset all to defaults** puts every key back.
+
+Your keys are in your settings file as `keyboard.shortcuts`, only the ones you changed: `{"newChat": "Shift+Cmd+N", "pin": ""}` (Cmd is ⌘ on a Mac and Ctrl on Linux; `""` is no key). **Default settings** lists every action's name with its key. A key Nushi can't read or use is shown under **Problems**, and the action keeps its own key.
 
 Some actions have a second key, shown in their row as **Also** and the key: ⇧⌘] and ⇧⌘[ for the next and previous tab, and ⇧⌘P for the command palette. You can't change them. Each works only while its action keeps its own key: give the action another key or none, or give the second key to another action, and it stops working and goes from the row. It comes back once that's undone.
 
@@ -194,7 +196,7 @@ With Vim mode on, you can move a cursor through the transcript and select text a
 6. Press `y` to copy it, `r` to reply to it, or `s` to ask a side chat about it. In Normal mode, `yy` copies the cursor's line. `y` copies as Markdown unless you chose **As shown**; **⇧⌘C** copies the other form.
 7. Press `i` (or click the box) to go back to writing.
 
-With Vim mode on, Esc never stops the agent: ⌃C does. Settings › Keyboard shortcuts lists every Vim key while the setting is on, and you can change any of them there, Esc and ⌃C included: click a row and type the new key, or two keys in turn. A key that clashes with another is refused, with the reason.
+With Vim mode on, Esc never stops the agent: ⌃C does. Settings › Keyboard shortcuts lists every Vim key while the setting is on, and you can change any of them there, Esc and ⌃C included: click a row and type the new key, or two keys in turn. A key that clashes with another is refused, with the reason. In your settings file they're `vim.bindings`, as in `{"down": ["n"], "first": ["g", "g"]}`.
 
 ## Get back to the latest
 
@@ -381,7 +383,7 @@ A match further up than what's loaded takes a moment: Nushi loads that part of t
 Settings has a Usage page (today's spend at the bottom of the sidebar opens it): what your chats spent and the tokens they used, by day, agent, model and project, and the chats that cost the most. Where an agent reports your account's limits (Claude's 5-hour and weekly ones), they show there too.
 
 1. Open **Settings**, then **Usage**.
-2. Pick **7 days**, **30 days**, **90 days** or **All**. Nushi remembers your pick.
+2. Pick **7 days**, **30 days**, **90 days** or **All**. Nushi remembers your pick (`"usage.range"` in settings.json).
 3. Point at a day in the chart for its spend, tokens, cached tokens and turns.
 4. Click a chat under **Costliest chats** to open it.
 

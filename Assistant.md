@@ -20,11 +20,11 @@ To move it to another agent:
 2. Pick the **Agent**. The sheet says what changes: that agent's last mode and its MCP servers apply (mail and calendar work only if that agent has them), and the chat carries on, the new agent starting a fresh session with the assistant's memory and the latest talk.
 3. Click **Switch**.
 
-While a turn runs, a question waits, a side chat is open, messages or a scheduled run wait, or the dream runs, the switch waits: the **Agent** row says "Switches to Codex once it is free", and it switches as soon as the chat is free. With a daemon older than the app, the sheet says what to finish first instead, and **Switch** changes nothing. The old agent's sessions stay in its own history.
+While a turn runs, a question waits, a side chat is open, messages or a scheduled run wait, or the dream runs, the switch waits: the **Agent** row says "Switches to Codex once it is free" (or "once its side chat is closed", since only closing it frees the chat), and it switches as soon as the chat is free. To take it back, open **Change…**, pick the agent it runs on and press **Switch**. With a daemon older than the app, the sheet says what to finish first instead, and **Switch** changes nothing. The old agent's sessions stay in its own history.
 
 Whether the assistant is on, and its agent, are in your settings file as `"assistant.enable"` and `"assistant.agent"`. Changing them there works like **Turn on**, **Turn off…** and **Change…**, without the sheet: a settings file copied from another computer with `"assistant.enable": true` turns the assistant on here, with the starter `SOUL.md` when it has no home yet. The Turn on sheet picks the agent the file names.
 
-To turn it off, click **Turn off…** there. Schedules stop and the place hides. Its home, memory, list and chat stay, and come back when you turn it on again, on the agent it had or another you pick in the sheet. If that other agent can't take it over yet, the sheet says why and the assistant stays off. Times that passed while it was off don't run.
+To turn it off, click **Turn off…** there. Schedules stop and the place hides. Its home, memory, list and chat stay, and a side or focus chat open beside it is archived as its × does; they come back when you turn it on again, on the agent it had or another you pick in the sheet. If that other agent can't take it over yet, the sheet says why and the assistant stays off. Times that passed while it was off don't run.
 
 Turning it off deletes nothing. Its home stays in `~/.nushi/assistant` (**Open home in Files** shows it), its history and its chat in Nushi's data folder, and its agent keeps its sessions as for any chat. Nushi can't delete them from the app yet. Uninstalling, `--zap` included, leaves the home: it is the assistant's memory, and a Nushi installed again takes it up. `--zap` deletes the history and the chat with the rest of Nushi's data.
 
@@ -39,9 +39,9 @@ Nushi keeps every version of the home in a git store in its data folder, outside
 While the assistant is on, **Assistant** sits at the top of the sidebar, under **New chat**. Click it, or choose **View › Assistant**, to open its place. It opens on **Today**: the assistant's one chat, with today's date and its cards in a column on the right. A dot on the row means it's working, waiting on you, or has a reply you haven't read.
 
 - **Today**, **To do**, **Schedules** and **Memory** at the top switch pages. In a narrow window they become a menu (**Today ▾**), and the column on the right hides.
-- The column's first card, **To do**, shows the first five items of your list. Click one to open it on the To do page; **See all** opens the whole list. Drag the column's left edge to make it wider or narrower; a double click puts it back.
+- The column's first card, **To do**, shows the first five items of your list. Click one to open it on the To do page; **See all** opens the whole list. Under it come **Offers** (only while its file can't be read), **Coming up**, **Notes** and **MCP servers**; drag a card's title to move it. Drag the column's left edge to make it wider or narrower; a double click puts it back.
 - **Find** (⌘F) searches the whole chat. From Schedules it goes back to Today first.
-- **⋯** has **Open home in Files**, the agent it runs on (opens **Settings › Assistant**), and **Turn off assistant…**.
+- **⋯** has **Offers**, **Open home in Files**, **MCP servers…**, the agent it runs on (opens **Settings › Assistant**), and **Turn off assistant…**.
 - Files, a side chat and the browser open on the right, as in any chat, and stay there when you switch pages.
 
 **Notes** in the column lists the documents the assistant wrote for you, newest first: meeting notes, a page that tracks something. Ask for one ("keep notes of my 1:1s with Hazel") and it writes it in its home's `notes/` folder, one file per person or topic, and keeps it up to date.
@@ -182,7 +182,7 @@ When a reply leaves a useful next step, the assistant ends it with an offer, as 
 - A button always shows all its words, wrapped to at most three lines. An offer too long for that shows as plain text under the reply, with no button. One that starts with `/`, or holds hidden or direction-changing characters, gets no button either.
 - A schedule that missed its time leaves one line in the chat ("Friday wrap-up did not run at 16:00. Run it now?") with **Run now**, which runs it. The button shows pressed once the schedule has run. Only its latest miss is offered; older ones are on **Schedules**. The phone shows the line without the button.
 
-To stop offers, uncheck **Offers** in the place's **⋯**, turn off its switch in **Settings › Assistant**, or ask ("stop offering things"). The buttons go at once, on the Mac and the phone, and from its next session the assistant ends replies without them. While they're off, **Today**'s column starts with an **Offers** card saying so, with **Turn on**; asking ("offer things again") works too. The switch is kept in `options.json` in the assistant's home, and in your settings file as `"assistant.offers"`: change either and the other follows. If that file can't be read, the card says why, with **Restore**, which writes it again as it last read.
+To stop offers, uncheck **Offers** in the place's **⋯**, turn off its switch in **Settings › Assistant**, or ask ("stop offering things"). The buttons go at once, on the Mac and the phone, and from its next session the assistant ends replies without them. To have them back, check **Offers** again in either place, or ask ("offer things again"). The switch is kept in `options.json` in the assistant's home, and in your settings file as `"assistant.offers"`: change either and the other follows. If that file can't be read, an **Offers** card in **Today**'s column (under **To do** unless you've moved the cards) says why, with **Restore**, which writes it again as it last read.
 
 ## MCP servers
 

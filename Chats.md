@@ -88,7 +88,7 @@ If you've picked a sort in the Arrange menu's **Sort by**, Archived uses it too.
 
 ## Change the theme
 
-Nushi comes in a few color themes, each with a dark and a light look. Settings stays open over the window, so you see a theme on your chats as you pick it.
+Nushi comes in nine color themes, each with a dark and a light look: Nushi, Vivid, Solarized, Nord, Catppuccin, Tokyo Night, Gruvbox, Dracula and One Dark. Settings stays open over the window, so you see a theme on your chats as you pick it.
 
 1. Open **Settings**, then **Appearance**.
 2. Under **Theme**, pick **System**, **Light** or **Dark** beside **Mode**. **System** follows your computer.
@@ -426,14 +426,16 @@ Spend is what the agent reports. On a subscription that's what the API would cha
 
 An agent can hand work to another chat, or start a new chat, when you ask it to: "Ask the Bakery site chat to run the tests and fix what fails." It's a beta, on by default.
 
-1. Ask the agent in plain words. It finds the chat with `chats_list` and sends the message, or starts a chat in this project (or another project that has an open chat).
+1. Ask the agent in plain words. It finds the chat with `chats_list` and sends the message, or starts a chat in this project (or another project that has an open chat). It titles the chat it starts, and you can ask for a model: "Start a chat for the price labels, on Opus at high effort."
 2. Your agent's permission prompt asks first, in its asking modes. Freehand and OpenCode don't ask.
 3. The other chat starts working as if you had written there. Its message shows under a filled **From** pill naming the chat that sent it; click the pill to open that chat.
-4. In the chat that sent it, the call's row says what it did: "Messaged Fix the menu page", or "Started a chat in bakery-site: Price labels". Click the chat's name to open it. A refused call says why under its row.
+4. In the chat that sent it, the call's row says what it did: "Messaged Fix the menu page", or "Started a chat in bakery-site: Price labels". Click the chat's name to open it. A model or effort it asked for shows under the row. A refused call says why under its row.
 
 If the other chat is busy, the message waits in its queue with the same pill; **Send now** sends it as it is. A chat you stopped, or whose last turn failed, takes no such message until you write there. When the sending agent asked to hear back, it gets a small label once the other chat finishes ("Price labels finished, 14:02") and reads the answer itself.
 
-The 10th message in a row between chats is refused, and so is a request's 101st message or new chat; your next message starts the count again. To turn it all off, open **Settings › General › Chats** and turn off **Agents can message chats**. That also drops every message from a chat still waiting in a queue.
+An agent can rename chats too: "Name the label chats for their shelves." The row says "Renamed Price labels to Rye labels", so you can put the old title back. Your agent may not ask before it renames one.
+
+The 10th message in a row between chats is refused, and so is a request's 101st message or new chat; your next message starts the count again. To turn messages and new chats off, open **Settings › General › Chats** and turn off **Agents can message chats**. That also drops every message from a chat still waiting in a queue. Agents can still rename chats with it off.
 
 ## Good to know
 

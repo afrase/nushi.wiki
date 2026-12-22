@@ -187,7 +187,7 @@ With **Enter starts a new line** on, **⌘⏎** queues and **⇧⌘⏎** stops a
 
 ## Stop the agent
 
-Press **Esc**, or click the round red **Stop** button at the end of the box's row. Queued messages wait until you send again. With Vim mode on, press **⌃C** instead (Ctrl+C on Linux and Windows).
+Press **Esc**, or click the round red **Stop** button at the end of the box's row. It also stops what the agent does on its own, such as working toward a Codex goal. Queued messages wait until you send again. With Vim mode on, press **⌃C** instead (Ctrl+C on Linux and Windows).
 
 Stopped before the agent answered, your last message comes back in the box to edit and, where the agent can rewind, the chat goes back to just before it. A subagent, background command or workflow that is still running keeps running: the message comes back all the same, but the chat doesn't rewind, since that would stop the work, so the agent keeps the message in its history and a note says so.
 
@@ -298,7 +298,7 @@ Every window and the phone show the same waiting value. It lasts through the cha
 
 When the agent asks permission to run something, or asks a question, the chat **needs you**:
 
-- A card shows in the chat: a **Permission** card with the agent's choices (such as Allow or Deny), or a question card with **Send** and **Skip** (**Submit** once it asks several questions).
+- A card shows in the chat: a **Permission** card with what the agent wants to run or change and its choices (such as Allow or Deny), or a question card with **Send** and **Skip** (**Submit** once it asks several questions).
 - The chat's dot in the sidebar turns amber and its row says **Needs you**, and Nushi's app icon shows how many chats need you.
 - If you've scrolled up, a **Needs you** chip takes you down to the card.
 

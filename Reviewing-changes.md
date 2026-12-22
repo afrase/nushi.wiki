@@ -57,6 +57,8 @@ Leave comments for the agent, as in a code review.
 
 The tab shows how many comments you haven't sent yet (**Changes 2**). To edit a comment, hover over it and click the pencil. To remove it, click ✕.
 
+Picked the wrong lines? Click the right ones: the box moves there with what you've typed.
+
 ## Send your comments to the agent
 
 1. Click **Send to agent** in the Changes bar. It shows how many comments you have, such as **Send to agent (2)**.
@@ -124,7 +126,7 @@ When you're done with a worktree chat, pick **Clean up…** from the chat's ⋯ 
 - **Delete the branch on GitHub** (when the chat has a pull request)
 - **Archive this chat**
 
-Anything that would lose work, like uncommitted files, starts unticked. If you tick it, the button tells you what you'll lose before you confirm.
+Anything that would lose work, like uncommitted files, commits that are on no branch, or commits the pull request didn't merge, starts unticked. If you tick it, the button tells you what you'll lose before you confirm. If there's more to lose by the time the clean-up starts, Nushi cleans up nothing and tells you.
 
 When a chat's pull request is merged or closed, the details panel's **Pull request** widget offers **Clean up…** too. See [GitHub](GitHub) for pull requests.
 

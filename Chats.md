@@ -189,7 +189,7 @@ With **Enter starts a new line** on, **⌘⏎** queues and **⇧⌘⏎** stops a
 
 Press **Esc**, or click the round red **Stop** button at the end of the box's row. It also stops what the agent does on its own, such as working toward a Codex goal. Queued messages wait until you send again. With Vim mode on, press **⌃C** instead (Ctrl+C on Linux and Windows).
 
-Stopped before the agent answered, your last message comes back in the box to edit and, where the agent can rewind, the chat goes back to just before it. A subagent, background command or workflow that is still running keeps running: the message comes back all the same, but the chat doesn't rewind, since that would stop the work, so the agent keeps the message in its history and a note says so.
+Stopped before the agent answered, your last message comes back in the box to edit and, where the agent can rewind, the chat goes back to just before it. A subagent, background command or workflow that is still running keeps running: the message comes back all the same, but the chat doesn't rewind, since that would stop the work, so the agent keeps the message in its history and a note says so. The same goes for a message you sent while Codex or Ante was working, which they can't take out.
 
 ## Copy text from a chat
 
@@ -363,7 +363,7 @@ Or press **Esc** twice in the box and pick a message. That rewinds at once.
 
 The agent forgets everything from that message on, and the message goes back in the box for you to edit. Files are not rewound: the agent's changes on disk stay.
 
-Codex can go back only to a message that started a turn, not to one you sent while it was working. Nushi says so when you pick one of those, and changes nothing.
+Codex and Ante can go back only to a message that started a turn, not to one you sent while they were working. Nushi says so when you pick one of those, and changes nothing.
 
 ## Fork a chat
 
